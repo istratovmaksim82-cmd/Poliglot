@@ -1,0 +1,522 @@
+---
+
+### Шаг 4. Файл `css/style.css` (в папке `css/`)
+
+Разбит на смысловые блоки с комментариями, содержит медиазапросы для `768px` и `480px`, выпадающее меню по `:hover` и `:focus-within`, стилизацию `:focus`, `:valid`, `:invalid` и шрифт `16px`.
+
+```css
+/* ================= ОБЩИЕ СТИЛИ ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #ffffff;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.section-light {
+    background-color: #f1f5f9;
+}
+
+.section-title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #475569;
+    margin-bottom: 45px;
+    font-size: 17px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+/* ================= ХЕДЕР И НАВИГАЦИЯ ================= */
+.header {
+    background-color: #1e293b;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: #2563eb;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 16px;
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.menu-link:hover,
+.menu-link:focus {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+.menu-link.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* Выпадающее подменю без JavaScript */
+.submenu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 210px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu-link {
+    display: block;
+    padding: 10px 18px;
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.submenu-link:hover,
+.submenu-link:focus {
+    background-color: #e0e7ff;
+    color: #2563eb;
+}
+
+/* ================= ГЛАВНЫЙ БАННЕР (HERO) ================= */
+.hero {
+    padding: 65px 0;
+    background-color: #ffffff;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #475569;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* ================= РАЗДЕЛ ЯЗЫКОВ (CSS GRID) ================= */
+.languages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+.card p {
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+.card-price {
+    font-weight: 700;
+    color: #2563eb;
+    font-size: 17px;
+}
+
+/* ================= ФОРМАТЫ ОБУЧЕНИЯ (FLEXBOX) ================= */
+.formats-flex {
+    display: flex;
+    gap: 24px;
+}
+
+.format-card {
+    flex: 1;
+    background-color: #f8fafc;
+}
+
+.format-list {
+    list-style: inside disc;
+    color: #334155;
+}
+
+.format-list li {
+    margin-bottom: 8px;
+}
+
+/* ================= ПРЕПОДАВАТЕЛИ ================= */
+.teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.teacher-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.teacher-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.teacher-info {
+    padding: 22px;
+}
+
+.teacher-info h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.teacher-role {
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+/* ================= ФОРМА ОБРАТНОЙ СВЯЗИ ================= */
+.contact-form {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: #f8fafc;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    max-height: 250px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1e293b;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Подсветка валидных и невалидных полей при вводе */
+.form-group input:not(:placeholder-shown):valid {
+    border-color: #16a34a;
+}
+
+.form-group input:not(:placeholder-shown):invalid {
+    border-color: #dc2626;
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.form-checkbox input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* ================= ФУТЕР (ПОДВАЛ) ================= */
+.footer {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    padding: 50px 0 35px 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.footer-col p {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.copyright {
+    margin-top: 20px;
+    color: #94a3b8;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+/* ================= АДАПТИВНОСТЬ (МЕДИАЗАПРОСЫ) ================= */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 12px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .languages-grid,
+    .teachers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .formats-flex {
+        flex-direction: column;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .languages-grid,
+    .teachers-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
